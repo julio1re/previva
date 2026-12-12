@@ -1,0 +1,365 @@
+/* ============================================================
+   Previva — folha das páginas-guia (SOS / Gravidez / Acesso)
+   ------------------------------------------------------------
+   Usa os mesmos tokens do main.css: papel quente, tinta,
+   filetes, serifada nos títulos e mono nos rótulos.
+   ============================================================ */
+
+/* ---------- herói da página ---------- */
+
+.g-heroi {
+  padding: 3.5rem 1.25rem 2.75rem;
+  max-width: var(--largura);
+  margin: 0 auto;
+}
+
+.g-heroi h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 5.2vw, 3.3rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  max-width: 21ch;
+  margin-top: 1rem;
+}
+
+.g-heroi h1 em { color: var(--acento); }
+
+.g-heroi .lede {
+  max-width: 58ch;
+  font-size: 1.08rem;
+  color: var(--tinta-2);
+  margin-top: 1.1rem;
+}
+
+/* bloco "o que fazer agora" */
+.g-agora {
+  margin-top: 2.2rem;
+  border: 1.5px solid var(--tinta);
+  background: var(--papel-2);
+  box-shadow: 7px 7px 0 0 var(--acento);
+  padding: 1.4rem 1.5rem 1.6rem;
+  max-width: 64rem;
+  border-radius: 3px;
+}
+
+.g-agora-kicker {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--acento);
+}
+
+.g-agora-grade {
+  display: grid;
+  gap: 1.4rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin-top: 1rem;
+}
+
+.g-agora-grade h3 { font-size: 0.95rem; margin-top: 0.15rem; }
+.g-agora-grade p { font-size: 0.85rem; color: var(--tinta-2); margin-top: 0.25rem; line-height: 1.55; }
+
+/* ---------- corpo comum ---------- */
+
+.g-corpo { max-width: var(--largura); margin: 0 auto; padding: 0 1.25rem 1rem; }
+
+.g-secao { border-top: 1px solid var(--linha); padding: 2.6rem 0 2.4rem; }
+
+.g-cab { margin-bottom: 1.6rem; max-width: 46rem; }
+.g-cab .kicker b { color: var(--acento); }
+h2.kicker, h2.g-agora-kicker { font-weight: 400; line-height: 1.6; }
+
+.g-sub {
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  color: var(--tinta-2);
+  margin-top: 0.6rem;
+  line-height: 1.55;
+}
+
+/* ---------- cards ---------- */
+
+.g-grade {
+  display: grid;
+  gap: 1.1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+.g-grade-2 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+
+.g-card {
+  border: 1px solid var(--linha);
+  border-top: 2px solid var(--linha-forte);
+  background: var(--papel-2);
+  border-radius: 3px;
+  padding: 1.3rem 1.3rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.18s ease, transform 0.18s ease;
+}
+.g-card:hover { box-shadow: 5px 5px 0 0 var(--tinta); transform: translateY(-2px); }
+.g-card.acento { border-top-color: var(--acento); }
+.g-card.verde { border-top-color: var(--verde); }
+.g-card.mostarda { border-top-color: var(--mostarda); }
+.g-card.tinta { border-top-color: var(--tinta); }
+
+.g-card-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.55rem;
+}
+
+.g-selo {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tinta-2);
+}
+.g-selo.acento { color: var(--acento); }
+.g-selo.verde { color: var(--verde); }
+.g-selo.mostarda { color: var(--mostarda-esc); }
+.g-card-num { font-family: var(--mono); font-size: 0.62rem; color: var(--linha-forte); }
+
+.g-card h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.28rem;
+  line-height: 1.25;
+}
+
+.g-card > p { font-size: 0.9rem; color: var(--tinta-2); margin-top: 0.45rem; line-height: 1.6; }
+
+.g-pontos { list-style: none; margin-top: 0.85rem; display: grid; gap: 0.45rem; }
+.g-pontos li { position: relative; padding-left: 1.05rem; font-size: 0.875rem; line-height: 1.55; }
+.g-pontos li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.52em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.g-card.acento .g-pontos li::before { background: var(--acento); }
+.g-card.verde .g-pontos li::before { background: var(--verde); }
+.g-card.mostarda .g-pontos li::before { background: var(--mostarda); }
+
+.g-nota {
+  margin-top: auto;
+  border-top: 1px dashed var(--linha);
+  padding-top: 0.6rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.83rem;
+  color: var(--acento-esc);
+}
+.g-card .g-nota { margin-top: 0.9rem; }
+
+/* ---------- linha do tempo ---------- */
+
+.g-linha { list-style: none; margin-left: 0.35rem; border-left: 2px solid var(--linha); padding-left: 1.5rem; display: grid; gap: 1.5rem; }
+
+.g-linha li { position: relative; max-width: 44rem; }
+
+.g-ponto {
+  position: absolute;
+  left: calc(-1.5rem - 8px);
+  top: 0.3rem;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid var(--acento);
+  background: var(--papel);
+}
+
+.g-linha-topo { display: flex; flex-wrap: wrap; gap: 0.5rem 0.8rem; align-items: baseline; }
+
+.g-quando {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--acento);
+}
+
+.g-marca {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: var(--tinta);
+  color: var(--papel);
+  padding: 0.15rem 0.45rem;
+  border-radius: 2px;
+}
+
+.g-linha h3 { font-family: var(--serif); font-weight: 400; font-size: 1.22rem; margin-top: 0.15rem; }
+.g-linha p { font-size: 0.9rem; color: var(--tinta-2); margin-top: 0.3rem; line-height: 1.6; }
+
+/* ---------- passos numerados ---------- */
+
+.g-passos { border-top: 1px solid var(--linha); }
+.g-passo { display: grid; grid-template-columns: 3.4rem 1fr; gap: 1rem; padding: 1.05rem 0; border-bottom: 1px solid var(--linha); }
+.g-passo-num { font-family: var(--serif); font-size: 1.7rem; color: var(--acento); line-height: 1; }
+.g-passo h3 { font-size: 0.98rem; }
+.g-passo p { font-size: 0.9rem; color: var(--tinta-2); margin-top: 0.25rem; line-height: 1.6; max-width: 56rem; }
+
+/* ---------- lista com flechas ---------- */
+
+.g-lista { list-style: none; border-top: 1px solid var(--linha); max-width: 46rem; }
+.g-lista li { display: flex; gap: 0.9rem; padding: 0.8rem 0; border-bottom: 1px solid var(--linha); }
+.g-lista li span { color: var(--acento); }
+.g-lista p { font-size: 0.93rem; line-height: 1.6; }
+
+/* ---------- fatos / mitos ---------- */
+
+.g-fato { border: 1px solid var(--linha); background: var(--papel-2); border-radius: 3px; padding: 1.05rem 1.2rem 1.15rem; }
+.g-fato h3 { font-family: var(--serif); font-weight: 400; font-size: 1.12rem; color: var(--acento); }
+.g-fato p { font-size: 0.87rem; color: var(--tinta-2); margin-top: 0.35rem; line-height: 1.6; }
+.g-rodape-fato { font-size: 0.78rem !important; font-style: italic; }
+
+/* ---------- alerta sério ---------- */
+
+.g-alerta {
+  border: 1.5px solid var(--acento-esc);
+  background: var(--acento-esc);
+  color: var(--papel);
+  border-radius: 3px;
+  padding: 1.5rem 1.5rem 1.6rem;
+}
+
+.g-alerta-kicker {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(246, 242, 234, 0.75);
+}
+.g-alerta-kicker b { color: var(--papel); }
+
+.g-alerta h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  line-height: 1.2;
+  margin-top: 0.55rem;
+  max-width: 34ch;
+}
+
+.g-alerta-texto { font-size: 0.93rem; line-height: 1.65; margin-top: 0.7rem; max-width: 56rem; color: rgba(246, 242, 234, 0.92); }
+
+.g-alerta-lista { list-style: none; margin-top: 1.1rem; display: grid; gap: 0.5rem; }
+.g-alerta-lista li {
+  border: 1px solid rgba(246, 242, 234, 0.3);
+  background: rgba(246, 242, 234, 0.08);
+  border-radius: 2px;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.87rem;
+  line-height: 1.55;
+}
+
+/* ---------- tabela ---------- */
+
+.g-tabela-env { overflow-x: auto; border: 1px solid var(--linha); background: var(--papel-2); border-radius: 3px; }
+.g-tabela { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 0.85rem; }
+.g-tabela thead th {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--tinta-2);
+  background: var(--papel);
+  border-bottom: 1px solid var(--linha-forte);
+  padding: 0.7rem 0.9rem;
+}
+.g-tabela tbody td, .g-tabela tbody th { text-align: left; padding: 0.72rem 0.9rem; border-bottom: 1px solid var(--linha); vertical-align: top; line-height: 1.5; }
+.g-tabela tbody th { font-weight: 600; color: var(--tinta); }
+.g-tabela tbody td { color: var(--tinta-2); }
+.g-tabela tbody tr:last-child td, .g-tabela tbody tr:last-child th { border-bottom: none; }
+.g-tabela tbody tr:hover { background: rgba(224, 213, 195, 0.25); }
+.g-nota-tabela { font-family: var(--serif); font-style: italic; font-size: 0.84rem; color: var(--tinta-2); margin-top: 0.7rem; max-width: 52rem; }
+
+/* ---------- ctas ---------- */
+
+.g-ctas { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.g-cta {
+  border: 1.5px solid var(--tinta);
+  background: var(--papel-2);
+  color: var(--tinta);
+  font-weight: 600;
+  font-size: 0.87rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.g-cta:hover { background: var(--tinta); color: var(--papel); box-shadow: 4px 4px 0 0 var(--acento); }
+.g-cta span { color: var(--acento); }
+.g-cta:hover span { color: var(--mostarda); }
+
+/* ---------- FAQ ---------- */
+
+.g-faq-titulo { font-family: var(--serif); font-weight: 400; font-size: clamp(1.5rem, 3vw, 2rem); margin-top: 0.4rem; }
+.g-faq { border-top: 1px solid var(--linha); max-width: 46rem; }
+.g-faq details { border-bottom: 1px solid var(--linha); padding: 0.9rem 0; }
+.g-faq summary { cursor: pointer; font-weight: 600; font-size: 0.97rem; list-style: none; position: relative; padding-right: 2rem; }
+.g-faq summary::-webkit-details-marker { display: none; }
+.g-faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: -0.1rem;
+  font-family: var(--mono);
+  font-size: 1.2rem;
+  color: var(--acento);
+  transition: transform 0.18s ease;
+}
+.g-faq details[open] summary::after { transform: rotate(45deg); }
+.g-faq details p { margin-top: 0.55rem; font-size: 0.9rem; color: var(--tinta-2); line-height: 1.65; }
+
+/* ---------- fontes + segurança ---------- */
+
+.g-fontes { list-style: none; margin-top: 0.9rem; columns: 2; column-gap: 2.5rem; max-width: 56rem; }
+.g-fontes li { font-size: 0.78rem; color: var(--tinta-2); break-inside: avoid; line-height: 1.6; }
+
+.g-seguranca {
+  margin-top: 1.6rem;
+  border: 1px dashed var(--linha-forte);
+  background: var(--papel-2);
+  border-radius: 3px;
+  padding: 1rem 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.g-seguranca p { font-size: 0.82rem; color: var(--tinta-2); max-width: 46rem; line-height: 1.55; }
+.g-seguranca div { display: flex; gap: 0.5rem; }
+.g-ligacao {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  border: 1.5px solid var(--tinta);
+  color: var(--tinta);
+  text-decoration: none;
+  padding: 0.4rem 0.7rem;
+  border-radius: 2px;
+  transition: background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+.g-ligacao:hover { background: var(--tinta); color: var(--papel); }
+
+/* ---------- responsivo ---------- */
+
+@media (max-width: 720px) {
+  .g-fontes { columns: 1; }
+  .g-passo { grid-template-columns: 2.4rem 1fr; }
+  .g-heroi { padding-top: 2.6rem; }
+  .g-agora { box-shadow: 5px 5px 0 0 var(--acento); }
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- fora dos buscadores durante a avaliação às cegas do artigo; remover depois -->
+  <meta name="robots" content="noindex">
+  <title>Previva — Todos os métodos contraceptivos, femininos e masculinos</title>
+  <meta name="description" content="Guia informativo de 24 métodos contraceptivos: eficácia real, custos, SUS, remédios e 64 estudos científicos. Sem cadastro, sem venda, sem rastreamento.">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+<body>
+  <main id="conteudo">
+
+    <!-- faixa SOS: acesso direto ao guia de emergência -->
+    <section class="faixa-sos volte" aria-label="Guia de emergência">
+      <div class="faixa-sos-in">
+        <p class="kicker"><b>SOS</b> · ATÉ 5 DIAS PARA AGIR</p>
+        <h2>Fizemos sem proteção. <em>E agora?</em></h2>
+        <p>DIU e pílula de emergência, onde conseguir de graça no SUS — e o que é mito.</p>
+        <a class="btn papel" href="emergencia.html">Abrir o guia de emergência</a>
+      </div>
+    </section>
+
+    <!-- letreiro removido na revisão de 21/10/2026 (feedback: barra em movimento desconfortável) -->
+
+    <!-- métodos -->
+    <section class="secao volte" id="metodos">
+      <div class="secao-cab">
+        <div>
+          <p class="kicker"><b>01</b> · O REGISTRO</p>
+          <h1>Os métodos, do mais ao menos eficaz</h1>
+        </div>
+        <a class="mais" href="comparar.html">comparar lado a lado →</a>
+      </div>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar métodos"></div>
+      <div class="grade" id="grade-metodos"></div>
+      <p class="contagem" id="contagem-metodos" role="status"></p>
+    </section>
+
+    <!-- eficácia honesta -->
+    <section class="secao volte" id="eficacia-honesta">
+      <div class="secao-cab">
+        <div>
+          <p class="kicker"><b>02</b> · NÚMEROS REAIS</p>
+          <h2>Uso perfeito × uso comum</h2>
+        </div>
+      </div>
+      <p class="lede rv">Uso perfeito é o de quem nunca erra: com a pílula, 99,7%. Na vida real, com esquecimentos e atrasos, ela fica em 93%. É essa diferença que explica por que os métodos de longa duração valem a pena.</p>
+      <div class="tabela-env rv" style="margin-top:1.6rem">
+        <table class="tabela">
+          <thead><tr><th>Método</th><th>Uso perfeito</th><th>Uso comum</th><th>Quem carrega a lembrança</th></tr></thead>
+          <tbody id="tabela-eficacia"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- estudos em destaque -->
+    <section class="secao volte" id="destaque-estudos">
+      <div class="secao-cab">
+        <div>
+          <p class="kicker"><b>03</b> · CIÊNCIA</p>
+          <h2>Estudos recentes que valem a leitura</h2>
+        </div>
+        <a class="mais" href="estudos.html">base completa com filtros →</a>
+      </div>
+      <div id="lista-destaque"></div>
+    </section>
+
+    <!-- sobre -->
+    <section class="secao volte" id="sobre">
+      <div class="secao-cab">
+        <div>
+          <p class="kicker"><b>04</b> · SOBRE O PROJETO</p>
+          <h2>Por que este guia existe</h2>
+        </div>
+      </div>
+      <div class="blocos-2col">
+        <div class="rv">
+          <p class="lede" style="margin-bottom:1rem">Informação boa sobre contracepção no Brasil costuma estar em dois lugares: sites de farmácia querendo vender e documentos técnicos difíceis de ler. O Previva fica no meio — material de referência, escrito para dar para ler numa tarde.</p>
+          <p class="lede">Cada método traz eficácia real, custo, o que é grátis no SUS, efeitos e fontes nomeadas. Nada é patrocinado. Se um método é bom, dizemos por quê; se tem pegadinha, dizemos qual.</p>
+        </div>
+        <div class="rv" style="--d:.1s">
+          <div class="alerta"><p><b>Este site é informativo.</b> Nenhum conteúdo substitui consulta com médico, enfermeiro ou profissional de saúde. Escolhas de método envolvem histórico individual que só uma avaliação clínica enxerga.</p></div>
+          <p class="lede">Você pode baixar este projeto e usá-lo offline: ele funciona direto do arquivo HTML, sem servidor, sem banco de dados e sem qualquer coleta de informação.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data/core.js"></script>
+  <script src="js/data/metodos-fem-1.js"></script>
+  <script src="js/data/metodos-fem-2.js"></script>
+  <script src="js/data/metodos-fem-3.js"></script>
+  <script src="js/data/metodos-fem-4.js"></script>
+  <script src="js/data/metodos-fem-5.js"></script>
+  <script src="js/data/metodos-masc.js"></script>
+  <script src="js/data/medicamentos.js"></script>
+  <script src="js/data/estudos-a.js"></script>
+  <script src="js/data/estudos-b.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages/inicio.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+/* ============================================================
+   Previva — movimento e efeitos próprios
+   ------------------------------------------------------------
+   A ideia: micro-interações discretas que dão "assinatura"
+   (revelação em cascata, números que contam, filete que
+   cresce) — e nada de parallax, glitter ou bibliotecas.
+   prefers-reduced-motion desliga tudo com respeito.
+   ============================================================ */
+
+/* revelação em cascata */
+.rv { opacity: 0; transform: translateY(16px); }
+
+.rv.on {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity .65s ease var(--d, 0s),
+    transform .65s cubic-bezier(.2, .7, .2, 1) var(--d, 0s);
+}
+
+/* marcador da seção ativa no menu */
+.menu a.ativo { color: var(--tinta); }
+
+/* transição suave ao trocar conteúdo das listas */
+.tranca {
+  transition: opacity .18s ease;
+}
+.tranca.saindo { opacity: 0; }
+
+/* números do letreiro e blocos de eficácia pulsam uma vez ao aparecer */
+@keyframes surgir {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.surgiu { animation: surgir .5s ease both; }
+
+/* barra de progresso de leitura no topo (assinatura do site) */
+.trilha-leitura {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0;
+  background: var(--acento);
+  z-index: 60;
+}
+
+/* cursor de digitação no subtítulo do assistente (uma vez só) */
+@keyframes cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.digita::after {
+  content: "▍";
+  color: var(--acento);
+  animation: cursor 1s step-end infinite;
+  margin-left: 2px;
+}
+
+/* no papel não existe rolagem: tudo visível */
+@media print {
+  .rv { opacity: 1; transform: none; }
+}
+
+/* respeito a quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rv, .rv.on { opacity: 1; transform: none; transition: none; }
+  .digita::after { animation: none; }
+  .trilha-leitura { display: none; }
+  .card img, .card, .btn, .menu a::after { transition: none; }
+  .surgiu { animation: none; }
+}

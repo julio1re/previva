@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- fora dos buscadores durante a avaliação às cegas do artigo; remover depois -->
+  <meta name="robots" content="noindex">
+  <title>Base de estudos — Previva</title>
+  <meta name="description" content="64 estudos sobre contracepção, com link direto para o PubMed, busca e filtros por ano, revista, tipo e método.">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+<body>
+  <main id="conteudo">
+    <section class="secao volte">
+      <div class="secao-cab">
+        <div>
+          <p class="kicker"><b>BASE DE EVIDÊNCIAS</b> · <span id="anos-estudos"></span></p>
+          <h1>Estudos que sustentam o guia</h1>
+        </div>
+      </div>
+      <p class="lede rv">Cada item traz o título original e o PMID, e o link abre o artigo no PubMed. As sínteses em português foram escritas a partir dos resumos. Filtre por ano, revista, tipo ou método — ou busque por palavra.</p>
+      <div class="busca-linha rv" style="--d:.08s">
+        <input type="search" id="busca" placeholder="Buscar por título, tema ou síntese… (ex.: implante, amamentação, trombose)" aria-label="Buscar estudos">
+        <select id="filtro-ano" aria-label="Filtrar por ano"></select>
+        <select id="filtro-revista" aria-label="Filtrar por revista"></select>
+        <select id="filtro-tipo" aria-label="Filtrar por tipo"></select>
+      </div>
+      <div class="busca-linha rv" style="--d:.14s;align-items:center">
+        <div class="filtros" id="filtro-metodo" style="margin:0" role="group" aria-label="Filtrar por método"></div>
+        <button class="btn sec" id="limpar" type="button">limpar filtros</button>
+      </div>
+      <p class="contagem" id="contagem" role="status"></p>
+      <h2 class="so-leitor">Lista de estudos</h2>
+      <div id="lista"></div>
+    </section>
+  </main>
+
+  <script src="js/data/core.js"></script>
+  <script src="js/data/metodos-fem-1.js"></script>
+  <script src="js/data/metodos-fem-2.js"></script>
+  <script src="js/data/metodos-fem-3.js"></script>
+  <script src="js/data/metodos-fem-4.js"></script>
+  <script src="js/data/metodos-fem-5.js"></script>
+  <script src="js/data/metodos-masc.js"></script>
+  <script src="js/data/estudos-a.js"></script>
+  <script src="js/data/estudos-b.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages/estudos.js"></script>
+</body>
+</html>
